@@ -3,6 +3,9 @@ contact_links:
   - name: Xem Kanban Board
     url: https://github.com/Toby-boyyn/TMS-ICTU/projects
     about: Xem trạng thái các yêu cầu trên Kanban board
+  - name: Xem Traceability Matrix
+    url: https://github.com/Toby-boyyn/TMS-ICTU/wiki/Traceability
+    about: Xem ma trận traceability NEED-FEAT-UC-SUPL
   - name: Câu hỏi về quy trình RE
     url: https://github.com/Toby-boyyn/TMS-ICTU/discussions
     about: Đặt câu hỏi về quy trình RE trong GitHub Discussions

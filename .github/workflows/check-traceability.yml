@@ -1,0 +1,22 @@
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'      # 02:00 UTC = 09:00 sáng thứ Hai giờ Việt Nam
+  workflow_dispatch:          # cho phép chạy thủ công
+
+permissions:
+  issues: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find orphan UC
+        run: |
+          echo "=== UC không liên kết FEAT ==="
+          gh issue list --repo ${{ github.repository }} --label "use-case" --state open --limit 200 \
+            --json number,title,body \
+            --jq '.[] | select(.body | test("FEAT ID:[ ]*FEAT-[0-9]+") | not) | "UC #\(.number): \(.title)"'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
